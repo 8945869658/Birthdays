@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Special Day Countdown</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /*
+         * Simplified & Festive CSS Style
+         */
+        
+        :root {
+            --color-primary: #34495E; /* Dark Neutral Blue-Grey */
+            --color-secondary: #ECF0F1; /* Light Background */
+            --color-accent: #E74C3C; /* Red for emphasis/countdown */
+            --color-text: #2C3E50;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-secondary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative; 
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 30px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 450px;
+            width: 90%;
+            transition: transform 0.3s ease-in-out;
+            position: relative; 
+            z-index: 10;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Music Play Button */
+        #play-button {
+            background-color: var(--color-accent);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #play-button:hover {
+            background-color: #C0392B;
+        }
+        
+        /* Image */
+        .target-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--color-primary);
+            box-shadow: 0 0 15px rgba(52, 73, 94, 0.4);
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        /* ðŸ•¯ï¸  Candle/Flame Effect */
+        .target-image::after {
+            content: 'ðŸ•¯ï¸ ';
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3em;
+            text-shadow: 0 0 10px #FFD700, 0 0 20px #FFA500;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.85; transform: translateX(-50%) scale(0.98); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.02); }
+        }
+
+        /* Message */
+        h1 {
+            color: var(--color-primary);
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: var(--color-text);
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 15px 0 25px;
+            font-weight: 400;
+        }
+        
+        /* Countdown Design */
+        #countdown-wrapper {
+            margin-top: 30px;
+            padding: 15px 0;
+            border-top: 2px dashed rgba(0, 0, 0, 0.1);
+        }
+
+        .timer-unit-wrapper {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .time-unit {
+            font-size: 2.8em;
+            font-weight: 900;
+            color: var(--color-accent);
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--color-text);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* ðŸŽˆ Balloon Effect */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 100px;
+            height: 150px;
+            background: linear-gradient(to top, #ff6b6b, #ff9f43);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: inset -10px -10px rgba(0,0,0,0.1);
+            animation: float-up 10s ease-in-out infinite;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 20px;
+            background: #aaa;
+        }
+
+        /* Variation for colors and positions */
+        .balloon:nth-child(1) { left: 10%; animation-duration: 12s; background: linear-gradient(to top, #7bed9f, #2ed573); }
+        .balloon:nth-child(2) { left: 50%; animation-duration: 9s; background: linear-gradient(to top, #48dbfb, #1dd1a1); }
+        .balloon:nth-child(3) { left: 80%; animation-duration: 11s; background: linear-gradient(to top, #f368e0, #ff9ff3); }
+
+        @keyframes float-up {
+            0% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(-100vh); opacity: 0.5; }
+            100% { transform: translateY(0); opacity: 0.7; }
+        }
+        
+    </style>
+</head>
+<body>
+    <audio id="background-music" controls loop style="display:none;">
+        <source src="cc.mp3" type="audio/mp3"> 
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <div class="container">
+        
+        <img 
+            src="r.jpg"
+            alt="The Target" 
+            class="target-image"
+        >
+
+        <h1 id="main-greeting">শুভ জন্মদিন আমার বাচ্চা মেয়ে গো! ❤️</h1>
+        
+        <p>
+            মন থেকে অপেক্ষা করছি সেই বিশেষ মুহূর্তটির, যখন তুমি ১৮ বছরে পা রাখবে। এই দিনটা আমার কাছে শুধু একটা তারিখ নয়, আমার জীবনের সবচেয়ে বড় উৎসব। আমার দুষ্টু, মিষ্টি **বাচ্চা মেয়ের**, তোমার সব স্বপ্ন সত্যি হোক। পৃথিবীর সব আনন্দ আর ভালোবাসা দিয়ে তোমাকে ঘিরে রাখতে চাই। তুমি আমার জীবনে আসা সবচেয়ে বড় উপহার।
+        </p>
+        
+        <button id="play-button" onclick="playAudio()">▶️ Play Birthday Song</button>
+
+        <div id="countdown-wrapper">
+            <span style="font-size: 1.2em; color: var(--color-primary); font-weight: 600;">
+                Time Remaining...
+            </span>
+            <div class="timer-unit-wrapper">
+                <div> <div class="time-unit" id="days">00</div> <div class="time-label">Days</div> </div>
+                <div> <div class="time-unit" id="hours">00</div> <div class="time-label">Hours</div> </div>
+                <div> <div class="time-unit" id="minutes">00</div> <div class="time-label">Minutes</div> </div>
+                <div> <div class="time-unit" id="seconds">00</div> <div class="time-label">Seconds</div> </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // জাভাস্ক্রিপ্ট ফাংশন যা বাটন ক্লিক করলে গান শুরু করবে
+        function playAudio() {
+            const audio = document.getElementById('background-music');
+            const button = document.getElementById('play-button');
+
+            // অডিও প্লে করার চেষ্টা
+            audio.play().then(() => {
+                // প্লে সফল হলে বাটনটি হাইড করে দাও
+                button.style.display = 'none';
+                console.log("Audio playback started successfully.");
+            }).catch(error => {
+                // যদি ব্রাউজার ব্লক করে, তবে কনসোলে এরর দেখাবে
+                console.error("Audio playback failed (Autoplay blocked):", error);
+                button.textContent = 'â Œ Click again (or unblock autoplay)';
+            });
+        }
+        
+        // JavaScript: Countdown Function
+        
+        // Target Date: November 20th of the current year (12:00 AM IST)
+        // যেহেতু আজ Nov 19, 2025, তাই বছর 2025 সেট করা হয়েছে।
+        const targetDate = new Date(new Date().getFullYear(), 10, 20, 0, 0, 0); 
+        const timerUnits = ['days', 'hours', 'minutes', 'seconds'];
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            let distance = targetDate.getTime() - now;
+            const mainGreeting = document.getElementById('main-greeting');
+
+            if (distance < 0) {
+                // Countdown complete (Birthday started)
+                mainGreeting.innerHTML = "Happy Birthday! 🎉🎂";
+                timerUnits.forEach(id => document.getElementById(id).innerHTML = '00');
+                clearInterval(countdownInterval); 
+                return;
+            }
+
+            // Time calculation
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // 2-digit format
+            const format = (n) => n < 10 ? '0' + n : n;
+
+            document.getElementById('days').innerHTML = format(days);
+            document.getElementById('hours').innerHTML = format(hours);
+            document.getElementById('minutes').innerHTML = format(minutes);
+            document.getElementById('seconds').innerHTML = format(seconds);
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown(); 
+    </script>
+</body>
+</html>
